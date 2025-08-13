@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* Styles généraux */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Arial', sans-serif;
+    }
+    
+    body {
+      line-height: 1.6;
+      color: #333;
+    }
+    
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+    
+    /* Navigation */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 50px;
+      background-color: #fff;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      position: fixed;
+      width: 100%;
+      top: 0;
+      z-index: 1000;
+    }
+    
+    .nav-links {
+      display: flex;
+      list-style: none;
+    }
+    
+    .nav-links li {
+      margin: 0 15px;
+    }
+    
+    .nav-links a {
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+    
+    .nav-links a:hover {
+      color: #4e54c8;
+    }
+    
+    .btn-connect {
+      background-color: #4e54c8;
+      color: white;
+      padding: 10px 20px;
+      border-radius: 5px;
+      font-weight: 500;
+      transition: all 0.3s;
+    }
+    
+    .btn-connect:hover {
+      background-color: #333;
+    }
+    
+    /* Hero Section */
+    .hero {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 0 20px;
+      margin-top: 80px;
+    }
+    
+    .profile-img img {
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 5px solid #4e54c8;
+      margin-bottom: 30px;
+      background: conic-gradient(from 180deg, #00d9ff, #ff00ff, #00d9ff);
+      animation: rotate 6s linear infinite;
+}
+
+@keyframes rotate {
+  0% { transform: rotate(0); }
+  100% { transform: rotate(360deg); }
+}
+    .hero h1 {
+      font-size: 3rem;
+      margin-bottom: 15px;
+      color: #333;
+    }
+    
+    .hero h1 span {
+      color: #4e54c8;
+    }
+    
+    .hero p {
+      font-size: 1.2rem;
+      margin-bottom: 30px;
+      color: #666;
+    }
+    
+    .hero-buttons {
+      display: flex;
+      gap: 20px;
+    }
+    
+    .btn-primary, .btn-secondary {
+      padding: 12px 30px;
+      border-radius: 5px;
+      font-weight: 500;
+      transition: all 0.3s;
+    }
+    
+    .btn-primary {
+      background-color: #4e54c8;
+      color: white;
+    }
+    
+    .btn-secondary {
+      border: 2px solid #4e54c8;
+      color: #4e54c8;
+    }
+    
+    .btn-primary:hover {
+      background-color: #333;
+      transform: translateY(-3px);
+    }
+    
+    .btn-secondary:hover {
+      background-color: #f0f0f0;
+      transform: translateY(-3px);
+    }
+    
+    /* About Section */
+    .about {
+      padding: 100px 50px;
+      background-color: #f9f9f9;
+    }
+    
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 50px;
+    }
+    
+    .about-img img {
+      width: 400px;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+    
+    .about-content h2 {
+      font-size: 2.5rem;
+      margin-bottom: 20px;
+      color: #333;
+    }
+    
+    .about-content p {
+      margin-bottom: 30px;
+      color: #666;
+    }
+    
+    .skills {
+      margin-top: 30px;
+    }
+    
+    .skill {
+      margin-bottom: 20px;
+    }
+    
+    .skill span {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: 500;
+    }
+    
+    .bar {
+      height: 10px;
+      background-color: #e0e0e0;
+      border-radius: 5px;
+    }
+    
+    .progress {
+      height: 100%;
+      background-color: #4e54c8;
+      border-radius: 5px;
+    }
+    
+    .stats {
+      display: flex;
+      gap: 30px;
+      margin-top: 40px;
+    }
+    
+    .stat-box {
+      text-align: center;
+    }
+    
+    .stat-box h3 {
+      font-size: 2rem;
+      color: #4e54c8;
+    }
+    
+    .stat-box p {
+      color: #666;
+    }
+    
+    /* Services Section */
+    .services {
+      padding: 100px 50px;
+      background-color: #fff;
+    }
+    
+    .section-title {
+      text-align: center;
+      font-size: 2.5rem;
+      margin-bottom: 50px;
+      color: #333;
+    }
+    
+    .services-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    
+    .service-card {
+      background-color: #fff;
+      border-radius: 10px;
+      padding: 30px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+      transition: all 0.3s;
+    }
+    
+    .service-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+    }
+    
+    .service-card h3 {
+      font-size: 1.8rem;
+      margin-bottom: 15px;
+      color: #333;
+    }
+    
+    .service-card h3 span {
+      color: #4e54c8;
+    }
+    
+    .service-card p {
+      color: #666;
+      margin-bottom: 20px;
+    }
+    
+    .service-card a {
+      color: #4e54c8;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+    
+    .service-card a:hover {
+      color: #333;
+    }
+    
+    /* Projects Section */
+    #projects {
+      padding: 100px 50px;
+      background-color: #f9f9f9;
+    }
+    
+    #projects h2 {
+      text-align: center;
+      font-size: 2.5rem;
+      margin-bottom: 15px;
+      color: #333;
+    }
+    
+    #projects p {
+      text-align: center;
+      color: #666;
+      margin-bottom: 50px;
+    }
+    
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 30px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    
+    .project-card {
+      background-color: #fff;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+      transition: all 0.3s;
+    }
+    
+    .project-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+    }
+    
+    .project-image img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+    }
+    
+    .project-content {
+      padding: 25px;
+    }
+    
+    .project-content h3 {
+      font-size: 1.5rem;
+      margin-bottom: 15px;
+      color: #333;
+    }
+    
+    .project-content p {
+      text-align: left;
+      margin-bottom: 20px;
+      color: #666;
+    }
+    
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    
+    .project-tag {
+      background-color: #f0f0f0;
+      color: #666;
+      padding: 5px 10px;
+      border-radius: 5px;
+      font-size: 0.8rem;
+    }
+    
+    .project-links {
+      display: flex;
+      gap: 15px;
+    }
+    
+    .btn {
+      padding: 8px 20px;
+      border-radius: 5px;
+      font-weight: 500;
+      transition: all 0.3s;
+    }
+    
+    .btn-outline {
+      border: 2px solid #4e54c8;
+      color: #4e54c8;
+    }
+    
+    .btn-primary {
+      background-color: #4e54c8;
+      color: white;
+    }
+    
+    .btn-outline:hover {
+      background-color: #f0f0f0;
+    }
+    
+    .btn-primary:hover {
+      background-color: #333;
+    }
+    
+    /* Contact Section */
+    .contact-section {
+      padding: 100px 50px;
+      background-color: #fff;
+    }
+    
+    .contact-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      gap: 50px;
+    }
+    
+    .contact-info, .contact-form {
+      flex: 1;
+    }
+    
+    .contact-info h2, .contact-form h2 {
+      font-size: 2.5rem;
+      margin-bottom: 30px;
+      color: #333;
+    }
+    
+    .contact-item {
+      display: flex;
+      align-items: flex-start;
+      margin-bottom: 25px;
+    }
+    
+    .contact-item i {
+      font-size: 1.5rem;
+      color: #4e54c8;
+      margin-right: 20px;
+      margin-top: 5px;
+    }
+    
+    .contact-item h3 {
+      font-size: 1.2rem;
+      margin-bottom: 5px;
+      color: #333;
+    }
+    
+    .contact-item p {
+      color: #666;
+    }
+    
+    .social-links {
+      display: flex;
+      gap: 15px;
+      margin-top: 30px;
+    }
+    
+    .social-links a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background-color: #4e54c8;
+      color: white;
+      font-size: 1.2rem;
+      transition: all 0.3s;
+    }
+    
+    .social-links a:hover {
+      background-color: #333;
+      transform: translateY(-3px);
+    }
+    
+    .contact-form .form-group {
+      margin-bottom: 20px;
+    }
+    
+    .contact-form input,
+    .contact-form textarea {
+      width: 100%;
+      padding: 12px 15px;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+      font-size: 1rem;
+      transition: all 0.3s;
+    }
+    
+    .contact-form input:focus,
+    .contact-form textarea:focus {
+      border-color: #4e54c8;
+      outline: none;
+      box-shadow: 0 0 0 2px rgba(78, 84, 200, 0.2);
+    }
+    
+    .contact-form textarea {
+      resize: vertical;
+      min-height: 150px;
+    }
+    
+    .submit-btn {
+      background-color: #4e54c8;
+      color: white;
+      border: none;
+      padding: 12px 30px;
+      font-size: 1rem;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    
+    .submit-btn:hover {
+      background-color: #333;
+      transform: translateY(-2px);
+    }
+    
+    /* Footer */
+    .footer {
+      background-color: #333;
+      color: white;
+      text-align: center;
+      padding: 30px 0;
+    }
+    
+    .social-icons {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+    
+    .social-icons a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background-color: #4e54c8;
+      color: white;
+      font-size: 1.2rem;
+      transition: all 0.3s;
+    }
+    
+    .social-icons a:hover {
+      background-color: white;
+      color: #333;
+      transform: translateY(-3px);
+    }
+    
+    .copyright {
+      color: #ccc;
+    }
+    
+    /* Responsive */
+    @media (max-width: 992px) {
+      .container {
+        flex-direction: column;
+      }
+      
+      .about-img {
+        text-align: center;
+      }
+      
+      .about-img img {
+        width: 300px;
+      }
+    }
+    
+    @media (max-width: 768px) {
+      .navbar {
+        padding: 15px 20px;
+        flex-direction: column;
+      }
+      
+      .nav-links {
+        margin-top: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      
+      .hero h1 {
+        font-size: 2.5rem;
+      }
+      
+      .hero-buttons {
+        flex-direction: column;
+        gap: 15px;
+      }
+      
+      .contact-container {
+        flex-direction: column;
+      }
+      
+      .contact-info, .contact-form {
+        width: 100%;
+      }
+    }
+    
+    @media (max-width: 576px) {
+      .hero h1 {
+        font-size: 2rem;
+      }
+      
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .project-links {
+        flex-direction: column;
+      }
+    }
+
+
+    /* Nouveaux styles pour la section Education */
+    .education {
+      padding: 100px 50px;
+      background-color: #fff;
+    }
+    
+    .education-container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    
+    .education h2 {
+      text-align: center;
+      font-size: 2.5rem;
+      margin-bottom: 50px;
+      color: #333;
+    }
+    
+    .education-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 30px;
+    }
+    
+    .education-card {
+      background-color: #f9f9f9;
+      border-radius: 10px;
+      padding: 30px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+      transition: all 0.3s;
+      border-left: 4px solid #4e54c8;
+    }
+    
+    .education-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    }
+    
+    .education-card h4 {
+      font-size: 1.3rem;
+      margin-bottom: 10px;
+      color: #333;
+    }
+    
+    .education-card p {
+      color: #666;
+      margin-bottom: 10px;
+    }
+    
+    .education-card span {
+      display: inline-block;
+      background-color: #4e54c8;
+      color: white;
+      padding: 5px 15px;
+      border-radius: 20px;
+      font-size: 0.9rem;
+    }
+    
+  </style>
+</head>
+
+<body>
+  <!-- Navigation -->
+  <header>
+    <nav class="navbar">
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">À propos de moi</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#projects">Mes Projets</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <a href="#contact" class="btn-connect">Connect With Me</a>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero" id="home">
+    <div class="profile-img">
+      <img src="my.png" alt="profile" />
+    </div>
+    <h1><span>ACHTA <br>ABDELKARIM SABOUN</span> </h1>
+    <p>Développeuse Web & Mobile</p>
+    <div class="hero-buttons">
+      <a href="#contact" class="btn-primary">Contactez moi</a>
+      <a href="#projects" class="btn-secondary">Voir mes réalisations</a>
+    </div>
+  </section>
+
+  <!-- About Me Section -->
+  <section class="about" id="about">
+    <div class="container">
+      <div class="about-img">
+        <img src="my.png" alt="À propos de moi" />
+      </div>
+      <div class="about-content">
+        <h2>À propos de moi</h2>
+        <p>Informaticienne avec une expérience en développement web et en gestion de projets,<br>
+          je conçois des solutions numériques fiables, répondant aux besoins des organisations.<br>
+          Méthodique, organisée et impliquée, je participe à chaque étape des projets, <b>
+          </b>de l'analyse des besoins à la mise en œuvre, en passant par la coordination des équipes.</p>
+
+        <h2>Compétences Clés</h2>
+
+        <div class="skills">
+          <div class="skill">
+            <span>HTML</span>
+            <div class="bar">
+              <div class="progress" style="width: 95%"></div>
+            </div>
+          </div>
+
+          <div class="skill">
+            <span>MySql</span>
+            <div class="bar">
+              <div class="progress" style="width: 95%"></div>
+            </div>
+          </div>
+          <div class="skill">
+            <span>CSS</span>
+            <div class="bar">
+              <div class="progress" style="width: 90%"></div>
+            </div>
+          </div>
+
+          <div class="skill">
+            <span>MongoDB</span>
+            <div class="bar">
+              <div class="progress" style="width: 80%"></div>
+            </div>
+          </div>
+
+          <div class="skill">
+            <span>JavaScript</span>
+            <div class="bar">
+              <div class="progress" style="width: 75%"></div>
+            </div>
+          </div>
+          <div class="skill">
+            <span>Node.js</span>
+            <div class="bar">
+              <div class="progress" style="width: 70%"></div>
+            </div>
+          </div>
+          <div class="skill">
+            <span>React</span>
+            <div class="bar">
+              <div class="progress" style="width:60%"></div>
+            </div>
+          </div>
+
+          <div class="stats">
+            <div class="stat-box">
+              <h3>10+</h3>
+              <p>Projets Complets</p>
+            </div>
+            <div class="stat-box">
+              <h3>5+</h3>
+              <p>Clients Satisfaits</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Nouvelle Section Education -->
+  <section class="education" id="education">
+    <div class="education-container">
+      <h2>Parcours Scolaire</h2>
+      <div class="education-grid">
+        <div class="education-card">
+          <h4>Licence professionnelle en informatique appliquée à la gestion</h4>
+          <p>Université Adam Barka d'Abéché (UNABA) — Abéché, Tchad</p>
+          <span>2022 - 2025</span>
+        </div>
+
+        <div class="education-card">
+          <h4>Baccalauréat Scientifique, série D</h4>
+          <p>Lycée féminin Ibn Kinana — Tchad</p>
+          <span>2021 - 2022</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section class="services" id="services">
+    <h2 class="section-title">Mes Services</h2>
+    <div class="services-container">
+      <div class="service-card">
+        <h3>01<br><span>Développement Web</span></h3>
+        <p>Création de sites web modernes et responsives.</p>
+        <a href="#">En savoir plus →</a>
+      </div>
+      <div class="service-card">
+        <h3>02<br><span>Design Graphique</span></h3>
+        <p>Conceptions modernes et attrayantes pour votre branding.</p>
+        <a href="#">En savoir plus →</a>
+      </div>
+      <div class="service-card">
+        <h3>03<br><span>Réseaux Sociaux</span></h3>
+        <p>Stratégies et contenu pour réussir sur les réseaux sociaux.</p>
+        <a href="#">En savoir plus →</a>
+      </div>
+      <div class="service-card">
+        <h3>04<br><span>Design d'Applications</span></h3>
+        <p>Conception UI/UX pour applications mobiles et web.</p>
+        <a href="#">En savoir plus →</a>
+      </div>
+      <div class="service-card">
+        <h3>05<br><span>Marketing Digital</span></h3>
+        <p>SEO, publicités et campagnes pour développer votre présence.</p>
+        <a href="#">En savoir plus →</a>
+      </div>
+      <div class="service-card">
+        <h3>06<br><span>Rédaction de Contenu</span></h3>
+        <p>Contenu créatif et optimisé SEO pour le web.</p>
+        <a href="#">En savoir plus →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects Section -->
+  <section id="projects">
+    <div class="container">
+      <h2>Projets Récents</h2>
+      <div class="projects-grid">
+        <!-- Projet 1 : Maquette de fleurs -->
+        <div class="project-card" tabindex="0">
+          <div class="project-image">
+            <img src="nat.png" alt="Maquette Portfolio">
+          </div>
+          <div class="project-content">
+            <h3>Flower mockup</h3>
+            <p>Conception d'une maquette de fleurs moderne et responsive pour présenter mes compétences
+              et réalisations en développement web.</p>
+            <div class="project-tags">
+              <span class="project-tag">React</span>
+              <span class="project-tag">UI/UX</span>
+              <span class="project-tag">HTML/CSS</span>
+            </div>
+            <div class="project-links">
+              <a href="https://github.com/achtaA-a/natureEmoi.git" target="_blank"
+                class="btn btn-outline" aria-label="Voir la maquette Figma">Code source</a>
+              <a href="#" class="btn btn-primary" aria-label="Voir le site Portfolio">Voir le site</a>
+            </div>
+          </div>
+        </div>
+        <!-- Projet 2 : gestion-du-produit-->
+        <div class="project-card" tabindex="0">
+          <div class="project-image">
+            <img src="prod.png" alt="gestion-du-produit">
+          </div>
+          <div class="project-content">
+            <h3>Gestion du Produit</h3>
+            <p>j’ai conçu une API REST performante en Node.js/Express pour gérer des produits avec 
+                des opérations CRUD complètes. Architecture claire, endpoints bien structurés et 
+                échanges JSON fluides : un projet pensé pour être rapide, fiable et facile à maintenir..</p>
+            <div class="project-tags">
+              <span class="project-tag">JavaScript</span>
+              <span class="project-tag">HTML</span>
+              <span class="project-tag">CSS</span>
+            </div>
+            <div class="project-links">
+              <a href="https://github.com/achtaA-a/gestion-du-produit.git" target="_blank"
+                class="btn btn-outline" aria-label="Code source Générateur d'équipe">Code source</a>
+              <a href="https://ton-site-gestion-du-produit.com" target="_blank" class="btn btn-primary"
+                aria-label="Voir en ligne gestion-du-produit">Voir en ligne</a>
+            </div>
+          </div>
+        </div>
+        <!-- Projet 3 : Conception d'une BD -->
+        <div class="project-card" tabindex="0">
+          <div class="project-image">
+            <img src="ombrre.png" alt="Site Entreprise">
+          </div>
+          <div class="project-content">
+            <h3>Base de données</h3>
+            <p>Un projet de modélisation de base de données consiste à concevoir et à représenter visuellement la
+              structure et les relations des données au sein d'un système d'information.</p>
+            <div class="project-tags">
+              <span class="project-tag">Bootstrap</span>
+              <span class="project-tag">HTML</span>
+              <span class="project-tag">Responsive</span>
+            </div>
+            <div class="project-links">
+              <a href="https://github.com/achtaA-a/Ombre_d_afrique.git" target="_blank"
+                class="btn btn-outline" aria-label="Code source Site Entreprise">Code source</a>
+              <a href="https://ton-site-Ombre_d_afrique.com" target="_blank" class="btn btn-primary"
+                aria-label="Voir en ligne Site d'Ombre_d_afrique">Voir en ligne</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="contact-section">
+    <div class="contact-container">
+      <div class="contact-info">
+        <h2>Contacter Moi</h2>
+        <div class="contact-details">
+          <div class="contact-item">
+            <i class="fas fa-map-marker-alt"></i>
+            <div>
+              <h3>Localisation</h3>
+              <p>Abéché, Tchad</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <i class="fas fa-envelope"></i>
+            <div>
+              <h3>Email</h3>
+              <p>sabounnhala@gmail.com</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <i class="fas fa-phone"></i>
+            <div>
+              <h3>Téléphone</h3>
+              <p>+235 66 62 88 54 <br> +232 97 86 86 60</p>
+            </div>
+          </div>
+         </div>
+      </div>
+      
+      <div class="contact-form">
+        <h2>Envoyez un message</h2>
+        <form action="#" method="POST">
+          <div class="form-group">
+            <input type="text" name="name" placeholder="Votre nom" required>
+          </div>
+          <div class="form-group">
+            <input type="email" name="email" placeholder="Votre email" required>
+          </div>
+          <div class="form-group">
+            <input type="text" name="subject" placeholder="Sujet">
+          </div>
+          <div class="form-group">
+            <textarea name="message" rows="5" placeholder="Votre message" required></textarea>
+          </div>
+          <button type="submit" class="submit-btn">Envoyer le message</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="social-icons">
+      <a href="https://github.com/tonprofil" target="_blank"><i class="fab fa-github"></i></a>
+      <a href="https://linkedin.com/in/tonprofil" target="_blank"><i class="fab fa-linkedin"></i></a>
+      <a href="https://twintter.com/tonprofil" target="_blank"><i class="fab fa-twitter"></i></a>
+      <a href="https://instagram.com/tonprofil" target="_blank"><i class="fab fa-instagram"></i></a>
+      <a href="mailto:ton@email.com"><i class="fas fa-envelope"></i></a>
+    </div>
+
+    <p class="copyright">
+      &copy; 2025 ACHTA ABDELKARIM SABOUN. Tous droits réservés.
+    </p>
+  </footer>
+
+  <script>
+    // Smooth scrolling for navigation links
+    document.querySelectorAll('nav a').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        const targetId = this.getAttribute('href');
+        if(targetId !== '#') {
+          const targetElement = document.querySelector(targetId);
+          if(targetElement) {
+            window.scrollTo({
+              top: targetElement.offsetTop - 80,
+              behavior: 'smooth'
+            });
+          }
+        }
+      });
+    });
+    
+    // Form submission handling
+    const contactForm = document.querySelector('.contact-form form');
+    if(contactForm) {
+      contactForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        alert('Merci pour votre message! Je vous répondrai dès que possible.');
+        this.reset();
+      });
+    }
+  </script>
+</body>
+</html>
